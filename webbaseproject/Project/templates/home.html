@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" contebvvvvvvvnt="width=device-width,initial-scale=1">
+  <title>🌿 CropCare — Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f5fff8;
+      color: #2f855a;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .topnav {
+      background: #2f855a;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn, .dropbtn {
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .btn:hover, .dropbtn:hover {
+      background: #e6ffe6;
+      transform: translateY(-2px);
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 150px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      z-index: 1;
+    }
+    .dropdown-content a {
+      color: #2f855a;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: block;
+      border-bottom: 1px solid #eee;
+      transition: background 0.3s;
+    }
+    .dropdown-content a:hover {
+      background-color: #e6ffe6;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Main Layout */
+    .main-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px;
+      flex-wrap: wrap;
+    }
+
+    .left {
+      flex: 1;
+      min-width: 350px;
+    }
+
+    .right {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .right img {
+      margin-top: 130px;
+      width: 350px;
+      animation: growPlant 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes growPlant {
+      0% { transform: scale(0.9) translateY(15px); }
+      100% { transform: scale(1.05) translateY(-5px); }
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #22543d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #4a5568;
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    /* Grid of equal boxes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 180px);
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .tile {
+      background: #fff;
+      border-radius: 14px;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tile:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .tile img {
+      width: 55px;
+      margin-bottom: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .tile:hover img {
+      transform: scale(1.2);
+    }
+
+    .tile h3 {
+      color: #22543d;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    @media (max-width: 800px) {
+      .main-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .right img {
+        
+        width: 280px;
+        margin-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="topnav">
+    <div class="brand">🌿 CropCare</div>
+    <div class="nav-right">
+      <button class="btn" id="goHome">Home</button>
+      <button class="btn" id="goAbout">About</button>
+      <div class="dropdown">
+        <button class="dropbtn">Crop Analytics ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goAI">AI Health</a>
+          <a href="#" id="goDisease">Crop Watch</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn">Drone ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goManual">Manual</a>
+          <a href="#" id="goAuto">Autonomous</a>
+        </div>
+      </div>
+      <button class="btn" id="goMonthly">Analytics</button>
+      <button class="btn" id="goHelp">Help</button>
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <section class="main-section">
+    <div class="left">
+      <h1>Welcome to CropCare 🌱</h1>
+      <p>Empowering Smart Agriculture with AI, Drone Automation, and Data Insights.</p>
+      <div class="grid">
+        <div class="tile" id="tileAbout">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="About">
+          <h3>About</h3>
+        </div>
+        <div class="tile" id="tileAI">
+          <img src="https://cdn-icons-png.flaticon.com/512/2706/2706951.png" alt="AI Health">
+          <h3>AI Health</h3>
+        </div>
+        <div class="tile" id="tileDisease">
+          <img src="https://cdn-icons-png.flaticon.com/512/861/861121.png" alt="Crop Watch">
+          <h3>Crop Watch</h3>
+        </div>
+        <div class="tile" id="tileDrone">
+          <img src="https://cdn-icons-png.flaticon.com/512/4256/4256908.png" alt="Drone">
+          <h3>Drone</h3>
+        </div>
+        <div class="tile" id="tileAuto">
+          <img src="https://cdn-icons-png.flaticon.com/512/4712/4712022.png" alt="Autonomous">
+          <h3>Autonomous</h3>
+        </div>
+        <div class="tile" id="tileAnalytics">
+          <img src="https://cdn-icons-png.flaticon.com/512/3588/3588647.png" alt="Analytics">
+          <h3>Analytics</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Plant Side -->
+    <div class="right">
+      <img src="https://png.pngtree.com/png-clipart/20240829/original/pngtree-green-and-yellow-wheat-plants-in-field-png-image_15877933.png" alt="Growing Plant">
+    </div>
+  </section>
+
+  <script>
+    // Navigation links
+    document.getElementById('goHome').onclick = ()=> location.href = '/home';
+    document.getElementById('goAbout').onclick = ()=> location.href = '/about';
+    document.getElementById('goAI').onclick = ()=> location.href = '/prediction';
+    document.getElementById('goDisease').onclick = ()=> location.href = '/disease';
+    document.getElementById('goManual').onclick = ()=> location.href = '/drone';
+    document.getElementById('goAuto').onclick = ()=> location.href = '/autonomous';
+    document.getElementById('goMonthly').onclick = ()=> location.href = '/monthly';
+    document.getElementById('goHelp').onclick = ()=> location.href = '/help';
+
+    // Tiles
+    document.getElementById('tileAbout').onclick = ()=> location.href = '/about';
+    document.getElementById('tileAI').onclick = ()=> location.href = '/prediction';
+    document.getElementById('tileDisease').onclick = ()=> location.href = '/disease';
+    document.getElementById('tileDrone').onclick = ()=> location.href = '/drone';
+    document.getElementById('tileAuto').onclick = ()=> location.href = '/autonomous';
+    document.getElementById('tileAnalytics').onclick = ()=> location.href = '/monthly';
+  </script>
+</body>
+</html>

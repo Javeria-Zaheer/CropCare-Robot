@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CropCare — Login & Register</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url("../static/bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    input {
+      width: 92%;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 4px rgba(76, 175, 80, 0.4);
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #43a047;
+      transform: scale(1.02);
+    }
+
+    .muted {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .muted a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .muted a:hover {
+      text-decoration: underline;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-top: 5px;
+    }
+
+    .forgot a {
+      color: #2e7d32;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .forgot a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">🌿 CropCare</div>
+    <h2 id="authTitle">Login</h2>
+
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Email" required />
+      <input id="password" type="password" placeholder="Password" required />
+
+      <div id="registerFields" class="hidden">
+        <input id="firstName" placeholder="First name" />
+        <input id="lastName" placeholder="Last name" />
+        <input id="contact" placeholder="Contact (11 digits)" pattern="\d{11}" title="Enter 11 digit number" />
+        <input id="village" placeholder="Village" />
+        <input id="district" placeholder="District" />
+      </div>
+
+      <div class="forgot" id="forgotContainer">
+        <a href="#" id="forgotPassword">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn" id="authSubmit">Login</button>
+    </form>
+
+    <p class="muted">
+      <a href="#" id="toggleAuth">Don't have an account? Register</a>
+    </p>
+
+    <p id="authMessage" class="message"></p>
+  </div>
+
+  <script>
+    const toggleAuth = document.getElementById("toggleAuth");
+    const registerFields = document.getElementById("registerFields");
+    const authTitle = document.getElementById("authTitle");
+    const authSubmit = document.getElementById("authSubmit");
+    const authForm = document.getElementById("authForm");
+    const authMessage = document.getElementById("authMessage");
+    const forgotContainer = document.getElementById("forgotContainer");
+    const forgotPassword = document.getElementById("forgotPassword");
+
+    let isRegister = false;
+
+    toggleAuth.addEventListener("click", (e) => {
+      e.preventDefault();
+      isRegister = !isRegister;
+      if (isRegister) {
+        authTitle.textContent = "Register";
+        authSubmit.textContent = "Register";
+        registerFields.classList.remove("hidden");
+        forgotContainer.style.display = "none";
+        document.querySelectorAll("#registerFields input").forEach(i => i.required = true);
+        toggleAuth.textContent = "Already have an account? Login";
+      } else {
+        authTitle.textContent = "Login";
+        authSubmit.textContent = "Login";
+        registerFields.classList.add("hidden");
+        forgotContainer.style.display = "block";
+        document.querySelectorAll("#registerFields input").forEach(i => i.required = false);
+        toggleAuth.textContent = "Don't have an account? Register";
+      }
+      authMessage.textContent = "";
+    });
+
+    // Forgot Password handler
+    forgotPassword.addEventListener("click", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      if (!email) {
+        authMessage.style.color = "red";
+        authMessage.textContent = "Please enter your email to reset password.";
+        return;
+      }
+      authMessage.style.color = "green";
+      authMessage.textContent = "Password reset link sent to your email.";
+      // You can later connect this with backend endpoint like /api/forgot-password
+    });
+
+    // Login/Register handler
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (isRegister) {
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+        const village = document.getElementById("village").value.trim();
+        const district = document.getElementById("district").value.trim();
+
+        if (!/^\d{11}$/.test(contact)) {
+          authMessage.style.color = "red";
+          authMessage.textContent = "Contact number must be 11 digits.";
+          return;
+        }
+
+        try {
+          const res = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ firstName, lastName, email, password, contact, village, district })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            authMessage.style.color = "green";
+            authMessage.textContent = data.message;
+            toggleAuth.click();
+          } else {
+            authMessage.style.color = "red";
+            authMessage.textContent = data.message;
+          }
+        } catch {
+          authMessage.style.color = "red";
+          authMessage.textContent = "Error connecting to server.";
+        }
+
+      } else {
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            // ✅ Login successful message
+            authMessage.style.color = "green";
+            authMessage.textContent = "Login successfully!";
+            setTimeout(() => {
+              window.location.href = "/home";
+            }, 1500);
+          } else {
+            // ❌ Invalid username or password
+            authMessage.style.color = "red";
+            authMessage.textContent = "Invalid username or password.";
+          }
+        } catch {
+          authMessage.style.color = "red";
+          authMessage.textContent = "Error connecting to server.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

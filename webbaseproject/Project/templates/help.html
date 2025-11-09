@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help | CropCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f5fff8;
+      color: #333;
+    }
+
+    /* Navigation Bar */
+    .topnav {
+      background: #2f855a;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav-right .btn {
+      margin: 5px;
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .nav-right .btn:hover {
+      background: #e6ffe6;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .dropbtn:hover {
+      background: #e6ffe6;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 140px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #2f855a;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: block;
+      border-bottom: 1px solid #eee;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #e6ffe6;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Page Content */
+    .help-section {
+      max-width: 900px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .help-section h1 {
+      text-align: center;
+      color: #2f855a;
+      margin-bottom: 20px;
+    }
+
+    .help-section p {
+      /* text-align: center; */
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(900px, 1fr));
+      gap: 20px;
+    }
+
+    .help-card {
+      background: #f0fff4;
+      border-left: 5px solid #2f855a;
+      padding: 20px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .help-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(47, 133, 90, 0.2);
+    }
+
+    .help-card h3 {
+      margin: 0 0 10px;
+      color: #2f855a;
+    }
+
+    .help-card p {
+      margin: 0;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      color: #666;
+      background: #f0fff4;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="topnav">
+    <div class="brand">🌿 CropCare</div>
+    <div class="nav-right">
+      <button class="btn" id="goHome">Home</button>
+      <button class="btn" id="goAbout">About</button>
+
+      <div class="dropdown">
+        <button class="btn dropbtn">Crop Analytics ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goAI">AI Health</a>
+          <a href="#" id="goDisease">Crop Watch</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="btn dropbtn">Drone ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goManual">Manual</a>
+          <a href="#" id="goAuto">Autonomous</a>
+        </div>
+      </div>
+
+      <button class="btn" id="goMonthly">Analytics</button>
+      <button class="btn" id="goHelp">Help</button>
+    </div>
+  </nav>
+
+  <!-- Help Content -->
+  <section class="help-section">
+    <h1>Need Help?</h1>
+    <p>Find quick answers and guidance for using CropCare features effectively.</p>
+
+    <div class="help-grid">
+
+      <div class="help-card">
+        <h3>🌱 How to Check Crop Health</h3>
+        <p>
+          1. Enter the specific disease name and click <b>‘Predict’</b>.<br>
+          2. The system will display the recommended cure in both English and Urdu.<br>
+          3. A voice option is available so you can listen to the instructions.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3>📹 Live Streaming</h3>
+        <p>
+          1. Press the live streaming button on your ESP32 to start the app.<br>
+          2. Move the drone — it will automatically detect any plant diseases.<br>
+          3. All detection results are automatically saved to MongoDB.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3>🖼️ Uploading an Image</h3>
+        <p>
+          1. Go to the <b>Crop Watch</b> page.<br>
+          2. Upload any plant image.<br>
+          3. The system will analyze it and tell you whether the plant is healthy or affected by a disease.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3>🚁 Manual Drone Control</h3>
+        <p>
+          1. Connect your device to the drone’s Wi-Fi network.<br>
+          2. Go to the <b>Manual</b> control page.<br>
+          3. Press any movement button — the drone will start responding instantly.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3>🤖 Autonomous Drone Control</h3>
+        <p>
+          1. Connect your device to the drone’s Wi-Fi network.<br>
+          2. Open the <b>Autonomous</b> control page.<br>
+          3. Press the <b>Up</b> button and set the duration for ascent.<br>
+          4. Draw the flight path (left, right, forward, backward) and set durations for each direction.<br>
+          5. Finally, press the <b>Down</b> button and set the descent time.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3>📊 Analytics Data Information</h3>
+        <p>
+          When you visit the <b>Analytics</b> page, you’ll see details of detected diseases including:<br><br>
+          • <b>Disease:</b> Brown Rust<br>
+          • <b>Confidence:</b> 90.16%<br>
+          • <b>Time:</b> 31-10-2025 11:15 AM
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3>📞 Contact Us</h3>
+        <p>
+          Need personal assistance?<br>
+          Contact our support team at <b>0331-0919087</b> — we’re happy to help!
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>© 2025 CropCare | All rights reserved 🌾</footer>
+
+  <script>
+    document.getElementById('goHome').onclick = () => location.href = '/home';
+    document.getElementById('goAbout').onclick = () => location.href = '/about';
+    document.getElementById('goAI').onclick = () => location.href = '/prediction';
+    document.getElementById('goDisease').onclick = () => location.href = '/disease';
+    document.getElementById('goManual').onclick = () => location.href = '/drone';
+    document.getElementById('goAuto').onclick = () => location.href = '/autonomous';
+    document.getElementById('goMonthly').onclick = () => location.href = '/monthly';
+    document.getElementById('goHelp').onclick = () => location.href = '/help';
+  </script>
+</body>
+</html>

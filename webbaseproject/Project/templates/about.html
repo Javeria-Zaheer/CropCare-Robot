@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌿 CropCare — About Us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f5fff8;
+      color: #2f3e46;
+    }
+
+    /* Navigation Bar */
+    .topnav {
+      background: #2f855a;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav-right .btn {
+      margin: 5px;
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .nav-right .btn:hover {
+      background: #e6ffe6;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .dropbtn:hover {
+      background: #e6ffe6;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 140px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #2f855a;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: block;
+      border-bottom: 1px solid #eee;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #e6ffe6;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* About Section */
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+      padding-right: 30px;
+    }
+
+    .about-text h1 {
+      color: #22543d;
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      line-height: 1.7;
+      font-size: 16px;
+      color: #444;
+      text-align: justify;
+    }
+
+    .about-text strong {
+      color: #2f855a;
+    }
+
+    .about-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      min-width: 280px;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 350px;
+      animation: grow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes grow {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    @media (max-width: 800px) {
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-text {
+        padding-right: 0;
+      }
+      .about-image img {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="topnav">
+    <div class="brand">🌿 CropCare</div>
+    <div class="nav-right">
+      <button class="btn" id="goHome">Home</button>
+      <button class="btn" id="goAbout">About</button>
+
+      <div class="dropdown">
+        <button class="btn dropbtn">Crop Analytics ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goAI">AI Health</a>
+          <a href="#" id="goDisease">Crop Watch</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="btn dropbtn">Drone ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goManual">Manual</a>
+          <a href="#" id="goAuto">Autonomous</a>
+        </div>
+      </div>
+
+      <button class="btn" id="goMonthly">Analytics</button>
+      <button class="btn" id="goHelp">Help</button>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-text">
+      <h1>About <strong>CropCare</strong></h1>
+      <p>
+        <strong>CropCare</strong> is an innovative smart agriculture platform that helps farmers
+        monitor, predict, and improve crop health using AI-powered analytics and drone-based technologies.
+        <br><br>
+        Our mission is to make farming smarter and more sustainable through technology. We provide tools for
+        <strong>AI Health Analysis</strong>, <strong>Crop Disease Detection</strong>, and
+        <strong>Drone Control</strong> for field automation.
+        <br><br>
+      </p>
+    </div>
+
+    <div class="about-image">
+      <img src="https://png.pngtree.com/png-clipart/20240829/original/pngtree-green-and-yellow-wheat-plants-in-field-png-image_15877933.png" alt="Plant growing" />
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('goHome').onclick = ()=> location.href = '/home';
+    document.getElementById('goAbout').onclick = ()=> location.href = '/about';
+    document.getElementById('goAI').onclick = ()=> location.href = '/prediction';
+    document.getElementById('goDisease').onclick = ()=> location.href = '/disease';
+    document.getElementById('goManual').onclick = ()=> location.href = '/drone';
+    document.getElementById('goAuto').onclick = ()=> location.href = '/autonomous';
+    document.getElementById('goMonthly').onclick = ()=> location.href = '/monthly';
+    document.getElementById('goHelp').onclick = ()=> location.href = '/help';
+  </script>
+</body>
+</html>

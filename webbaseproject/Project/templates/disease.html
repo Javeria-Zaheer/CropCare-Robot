@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wheat Disease Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    /* 🌿 Navbar */
+    .topnav {
+      background: linear-gradient(90deg, #2f855a, #276749);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn, .dropbtn {
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover, .dropbtn:hover {
+      background: #e9f7ef;
+      transform: scale(1.05);
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 150px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      color: #2f855a;
+      padding: 10px 14px;
+      text-decoration: none;
+      display: block;
+      transition: background 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #e6ffe6;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🌾 Main Box */
+    .overlay {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 25px 30px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      color: #276749;
+      margin-bottom: 30px;
+    }
+
+    form {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    input[type="file"] {
+      padding: 8px;
+      border: 2px dashed #2f855a;
+      border-radius: 10px;
+      background: #f9fff9;
+      transition: border-color 0.3s;
+    }
+
+    input[type="file"]:hover {
+      border-color: #276749;
+    }
+
+    button {
+      background: #2f855a;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #276749;
+      transform: translateY(-2px);
+    }
+
+    /* 📸 Live Camera */
+    .live-camera-container {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .live-camera-container:hover {
+      transform: scale(1.02);
+    }
+
+    .live-camera-container h2 {
+      color: #2f855a;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .live-camera-box {
+      border: 3px solid #2f855a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .live-camera-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* 🖼 Image Results */
+    .image-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .image-box {
+      flex: 1 1 45%;
+      text-align: center;
+      background: #fefefe;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .image-box img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1.5px solid #ccc;
+    }
+
+    .result-list {
+      margin-top: 15px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .result-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #ddd;
+      font-weight: 500;
+    }
+
+    .result-list li:last-child {
+      border-bottom: none;
+    }
+
+    .healthy { color: #2f855a; }
+    .disease { color: #c53030; }
+
+    /* 📱 Responsive */
+    @media (max-width: 700px) {
+      .image-grid { flex-direction: column; gap: 15px; }
+      .overlay { padding: 20px; margin: 20px 10px; }
+      .topnav { justify-content: center; text-align: center; }
+      .nav-right { justify-content: center; }
+      .brand { margin-bottom: 10px; }
+    }
+
+    /* 🌿 Treatment Section */
+.treatment-section {
+  max-width: 950px;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 25px 30px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  color: #276749;
+  margin-bottom: 25px;
+  border-bottom: 3px solid #2f855a;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.treatment-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.treatment-content {
+  flex: 1 1 45%;
+  background: linear-gradient(180deg, #f0fff4, #e6fffa);
+  padding: 20px;
+  border-left: 5px solid #2f855a;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.treatment-content:hover {
+  transform: translateY(-3px);
+}
+
+.disease-name {
+  color: #22543d;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.treatment-details h4 {
+  color: #2f855a;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.treatment-details p {
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.urdu {
+  direction: rtl;
+  text-align: right;
+  background: linear-gradient(180deg, #fffef0, #fefae0);
+  border-left: none;
+  border-right: 5px solid #b7791f;
+}
+
+.urdu h4 {
+  color: #b7791f;
+}
+
+@media (max-width: 768px) {
+  .treatment-card {
+    flex-direction: column;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <nav class="topnav">
+    <div class="brand">🌿 CropCare</div>
+    <div class="nav-right">
+      <button class="btn" id="goHome">Home</button>
+      <button class="btn" id="goAbout">About</button>
+
+      <div class="dropdown">
+        <button class="dropbtn">Crop Analytics ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goAI">AI Health</a>
+          <a href="#" id="goDisease">Crop Watch</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">Drone ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goManual">Manual</a>
+          <a href="#" id="goAuto">Autonomous</a>
+        </div>
+      </div>
+
+      <button class="btn" id="goMonthly">Analytics</button>
+      <button class="btn" id="goHelp">Help</button>
+    </div>
+  </nav>
+
+  <div class="overlay">
+    <h1>🌾 Wheat Disease Detection</h1>
+
+    <div class="live-camera-container">
+      <h2>Live Camera Stream</h2>
+      <div class="live-camera-box">
+        <img src="{{ url_for('live_feed') }}" alt="Live Feed">
+      </div>
+    </div>
+
+    <form method="post" action="/predict-image" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" required><br><br>
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if input_img or output_img %}
+    <div class="image-grid">
+      {% if input_img %}
+      <div class="image-box">
+        <h3>Original Image</h3>
+        <img src="{{ url_for('static', filename=input_img) }}" alt="Original Image">
+      </div>
+      {% endif %}
+      {% if output_img %}
+      <div class="image-box">
+        <h3>Predicted Image</h3>
+        <img src="{{ url_for('static', filename=output_img) }}" alt="Predicted Image">
+        <div class="result-list">
+          <h4>Detected Results:</h4>
+          {% if detections and detections|length > 0 %}
+          <ul>
+            {% for item in detections %}
+            <li class="{% if 'healthy' in item.class|lower %}healthy{% else %}disease{% endif %}">
+              {{ item.class }} — {{ item.confidence }}%
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p style="color: #c53030; font-weight: bold; margin: 5px 0;">❌ No disease detected</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+{% if treatment %}
+<div class="treatment-section">
+  <h2 class="section-title">🩺 Detected Disease Information</h2>
+
+  <div class="treatment-card">
+    <div class="treatment-content">
+      <h3 class="disease-name">🌿 {{ treatment.en.disease }}</h3>
+      <div class="treatment-details">
+        <h4>📖 Causes</h4>
+        <p>{{ treatment.en.causes }}</p>
+        <h4>⚠️ Effects</h4>
+        <p>{{ treatment.en.effects }}</p>
+        <h4>💊 Treatment</h4>
+        <p>{{ treatment.en.treatment }}</p>
+      </div>
+    </div>
+
+    <div class="treatment-content urdu">
+      <h3 class="disease-name">🌿 {{ treatment.ur.disease }}</h3>
+      <div class="treatment-details">
+        <h4>📖 وجوہات</h4>
+        <p>{{ treatment.ur.causes }}</p>
+        <h4>⚠️ اثرات</h4>
+        <p>{{ treatment.ur.effects }}</p>
+        <h4>💊 علاج</h4>
+        <p>{{ treatment.ur.treatment }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+
+  <script>
+    (function(){
+      if(!localStorage.getItem('cc_token')) location.replace('index.html');
+    })();
+    document.getElementById('goHome').onclick = ()=> location.href = '/home';
+    document.getElementById('goAbout').onclick = ()=> location.href = '/about';
+    document.getElementById('goAI').onclick = ()=> location.href = '/prediction';
+    document.getElementById('goDisease').onclick = ()=> location.href = '/disease';
+    document.getElementById('goManual').onclick = ()=> location.href = '/drone';
+    document.getElementById('goAuto').onclick = ()=> location.href = '/autonomous';
+    document.getElementById('goMonthly').onclick = ()=> location.href = '/monthly';
+    document.getElementById('goHelp').onclick = ()=> location.href = '/help';
+  </script>
+</body>
+</html>

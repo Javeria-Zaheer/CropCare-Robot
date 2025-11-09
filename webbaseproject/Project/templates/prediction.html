@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CropCare — AI Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .topnav {
+      background: #2f855a;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-size: 20px; font-weight: bold; }
+    .nav-right { display: flex; flex-wrap: wrap; }
+
+    .nav-right .btn, .dropbtn {
+      margin: 4px;
+      background: #fff;
+      color: #2f855a;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-size: 14px;
+    }
+
+    .nav-right .btn:hover, .dropbtn:hover { background: #e6ffe6; }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 130px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #2f855a;
+      padding: 7px 10px;
+      text-decoration: none;
+      display: block;
+      font-size: 13.5px;
+    }
+
+    .dropdown-content a:hover { background-color: #e6ffe6; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .container {
+      max-width: 750px;
+      margin: 25px auto;
+      padding: 25px 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 { color: #2f855a; font-size: 26px; margin-bottom: 8px; text-align: left; }
+    p { color: #555; font-size: 14.5px; margin-bottom: 15px; text-align: left; }
+
+    label { display: block; font-weight: 600; color: #2f855a; margin: 10px 0 5px; font-size: 15px; text-align: left; }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      border: 1.4px solid #ccc;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #2f855a;
+      box-shadow: 0 0 5px rgba(47,133,90,0.3);
+      outline: none;
+    }
+
+    .btn.primary {
+      display: block;
+      width: 100%;
+      background: #2f855a;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn.primary:hover { background: #276749; transform: translateY(-2px); }
+
+    #result {
+      display: none;
+      margin-top: 18px;
+      background: #f0fff4;
+      border-left: 5px solid #2f855a;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+      animation: fadeIn 0.4s ease;
+    }
+
+    #result h3 { color: #2f855a; margin: 6px 0; }
+    #result h4 { margin: 5px 0; color: #276749; }
+
+    .urdu {
+      direction: rtl;
+      text-align: right;
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed #ccc;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 16px;
+      color: #222;
+      line-height: 1.7;
+    }
+
+    .urdu h3 { color: #276749; margin-bottom: 5px; }
+
+    .voice-btn, .stop-btn {
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 8px 4px 0 0;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 13.5px;
+    }
+
+    .voice-btn { background: #2f855a; color: white; }
+    .stop-btn { background: #e53e3e; color: white; }
+
+    .voice-btn:hover { background: #276749; }
+    .stop-btn:hover { background: #c53030; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="brand">🌿 CropCare</div>
+    <div class="nav-right">
+      <button class="btn" id="goHome">Home</button>
+      <button class="btn" id="goAbout">About</button>
+      <div class="dropdown">
+        <button class="btn dropbtn">Crop Analytics ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goAI">AI Health</a>
+          <a href="#" id="goDisease">Crop Watch</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="btn dropbtn">Drone ▾</button>
+        <div class="dropdown-content">
+          <a href="#" id="goManual">Manual</a>
+          <a href="#" id="goAuto">Autonomous</a>
+        </div>
+      </div>
+      <button class="btn" id="goMonthly">Analytics</button>
+      <button class="btn" id="goHelp">Help</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>🌾 Disease Treatment Finder</h1>
+    <p>Enter the name of a crop disease to get its treatment in both English and Urdu.</p>
+
+    <p style="color:#2f855a;font-size:13.5px;margin-bottom:12px;">
+      Available diseases: <b>yellow rust</b>, <b>brown rust</b>, <b>septoria</b>, <b>mildew</b>, <b>healthy</b>.
+    </p>
+
+    <label>Enter Disease Name:</label>
+    <input id="diseaseInput" placeholder="e.g., yellow rust, mildew, healthy" />
+    <button class="btn primary" id="searchBtn">Search Treatment</button>
+
+    <div id="result"></div>
+  </main>
+
+  <script>
+  const treatments = {
+    "yellow rust": {
+      en: {
+        disease: "Yellow Rust (also called Stripe Rust)",
+        causes: "It is caused by a fungus named Puccinia striiformis. This fungus grows well in cool and moist weather and spreads through wind and infected plant parts.",
+        effects: "Yellow rust makes yellow lines or stripes on the leaves. It reduces the plant’s ability to make food, causing weak plants and low crop yield. Severely infected plants may dry early.",
+        treatment: "Use rust-resistant wheat varieties. Spray fungicides like propiconazole or tebuconazole when the disease starts. Avoid growing the same crop every year and remove infected plants."
+      },
+      ur: {
+        disease: "پیلا زنگ (جسے پٹی دار زنگ بھی کہا جاتا ہے)",
+        causes: "یہ بیماری ایک فنگس Puccinia striiformis کی وجہ سے ہوتی ہے۔ یہ ٹھنڈے اور نم موسم میں تیزی سے بڑھتی ہے اور ہوا کے ذریعے پھیلتی ہے۔",
+        effects: "پیلا زنگ گندم کے پتوں پر پیلی لکیریں بناتا ہے۔ اس سے پودا کمزور ہو جاتا ہے اور پیداوار کم ہو جاتی ہے۔",
+        treatment: "زنگ سے محفوظ اقسام کاشت کریں، propiconazole یا tebuconazole اسپرے کریں، فصل کی تبدیلی کریں اور متاثرہ پودے ہٹا دیں۔"
+      }
+    },
+
+    "brown rust": {
+      en: {
+        disease: "Brown Rust",
+        causes: "Caused by the fungus Puccinia triticina. It thrives in warm and humid weather and spreads through windborne spores.",
+        effects: "Brown rust causes brown spots on leaves, reducing photosynthesis and yield.",
+        treatment: "Use resistant varieties and apply fungicides like propiconazole when symptoms appear."
+      },
+      ur: {
+        disease: "بھورا زنگ",
+        causes: "یہ فنگس Puccinia triticina کی وجہ سے ہوتا ہے جو گرم اور مرطوب موسم میں پھیلتا ہے۔",
+        effects: "یہ بیماری پتوں پر بھورے دھبے بناتی ہے جس سے پودا کمزور ہو جاتا ہے۔",
+        treatment: "مزاحم اقسام کاشت کریں اور propiconazole جیسے فنگس کش اسپرے کریں۔"
+      }
+    },
+
+    "septoria": {
+      en: {
+        disease: "Septoria Leaf Blotch",
+        causes: "It is caused by the fungus Septoria tritici. It spreads through rain splash and infected seeds.",
+        effects: "Causes brown or gray spots with yellow edges on leaves, reducing photosynthesis.",
+        treatment: "Use clean seeds, resistant varieties, and apply fungicides like tebuconazole."
+      },
+      ur: {
+        disease: "سیپٹوریا پتہ دھبہ",
+        causes: "یہ فنگس Septoria tritici کی وجہ سے ہوتی ہے جو بارش کے چھینٹوں سے پھیلتی ہے۔",
+        effects: "یہ بیماری پتوں پر بھورے یا سرمئی دھبے بناتی ہے جن کے کنارے پیلے ہوتے ہیں۔",
+        treatment: "صاف بیج استعمال کریں، مزاحم اقسام کاشت کریں، اور tebuconazole اسپرے کریں۔"
+      }
+    },
+
+    "mildew": {
+      en: {
+        disease: "Powdery Mildew",
+        causes: "Caused by the fungus Blumeria graminis. It spreads rapidly in dry and cool weather.",
+        effects: "White powder-like patches appear on leaves and stems, weakening the plant.",
+        treatment: "Use resistant varieties, avoid overcrowding, and spray sulfur-based fungicides."
+      },
+      ur: {
+        disease: "پاؤڈری پھپھوندی",
+        causes: "یہ فنگس Blumeria graminis کی وجہ سے ہوتی ہے جو خشک اور ٹھنڈے موسم میں پھیلتی ہے۔",
+        effects: "پتوں پر سفید پاؤڈر کی طرح تہہ بن جاتی ہے جو پودے کو کمزور کر دیتی ہے۔",
+        treatment: "مزاحم اقسام لگائیں، پودوں کو زیادہ گنجان نہ رکھیں، اور سلفر اسپرے کریں۔"
+      }
+    },
+
+    "healthy": {
+      en: {
+        disease: "Healthy Crop",
+        causes: "No disease detected.",
+        effects: "Your crop is in good condition.",
+        treatment: "Continue regular monitoring and apply balanced fertilizers."
+      },
+      ur: {
+        disease: "صحت مند فصل",
+        causes: "کوئی بیماری نہیں پائی گئی۔",
+        effects: "آپ کی فصل اچھی حالت میں ہے۔",
+        treatment: "فصل کی نگرانی جاری رکھیں اور متوازن کھاد استعمال کریں۔"
+      }
+    }
+  };
+
+  let currentUtterance = null;
+
+  document.getElementById("searchBtn").onclick = function () {
+    const input = document.getElementById("diseaseInput").value.trim().toLowerCase();
+    const resDiv = document.getElementById("result");
+
+    if (!input) {
+      resDiv.style.display = "block";
+      resDiv.innerHTML = "<b>Please enter a disease name.</b>";
+      return;
+    }
+
+    if (treatments[input]) {
+      const t = treatments[input];
+      resDiv.style.display = "block";
+      resDiv.innerHTML = `
+        <h3>🩺 Disease: ${t.en.disease}</h3>
+        <h4>📖 Causes</h4><p>${t.en.causes}</p>
+        <h4>⚠️ Effects</h4><p>${t.en.effects}</p>
+        <h4>💊 Treatment/Control</h4><p>${t.en.treatment}</p>
+        <button class='voice-btn' onclick="speakText(\`${Object.values(t.en).join('. ')}\`, 'en-US')">🔊 Speak</button>
+        <button class='stop-btn' onclick="stopSpeech()">⏹ Stop</button>
+
+        <div class='urdu'>
+          <h3>🩺 بیماری: ${t.ur.disease}</h3>
+          <h4>📖 وجوہات</h4><p>${t.ur.causes}</p>
+          <h4>⚠️ اثرات</h4><p>${t.ur.effects}</p>
+          <h4>💊 علاج/کنٹرول</h4><p>${t.ur.treatment}</p>
+        </div>
+      `;
+    } else {
+      resDiv.style.display = "block";
+      resDiv.innerHTML = `<b>No data found for "${input}".</b>`;
+    }
+  };
+
+  function speakText(text, lang) {
+    stopSpeech();
+    currentUtterance = new SpeechSynthesisUtterance(text);
+    currentUtterance.lang = lang;
+    currentUtterance.rate = 1;
+    window.speechSynthesis.speak(currentUtterance);
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    currentUtterance = null;
+  }
+
+   document.getElementById('goHome').onclick = ()=> location.href = '/home';
+    document.getElementById('goAbout').onclick = ()=> location.href = '/about';
+    document.getElementById('goAI').onclick = ()=> location.href = '/prediction';
+    document.getElementById('goDisease').onclick = ()=> location.href = '/disease';
+    document.getElementById('goManual').onclick = ()=> location.href = '/drone';
+    document.getElementById('goAuto').onclick = ()=> location.href = '/autonomous';
+    document.getElementById('goMonthly').onclick = ()=> location.href = '/monthly';
+    document.getElementById('goHelp').onclick = ()=> location.href = '/help';
+  </script>
+</body>
+</html>
